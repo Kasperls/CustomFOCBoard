@@ -2,7 +2,9 @@
 
 A small motor driver board I'm building to run a 27 mm BLDC gimbal motor with field-oriented control. The motor mounts straight onto the board, with its magnet sitting over the encoder chip, so the whole thing ends up as one self-contained motor module you can talk to over CAN or USB.
 
-Designed in KiCad 9, meant to be assembled by JLCPCB.
+Designed in KiCad 10 and assembled by JLCPCB.
+
+![3D render of the board](docs/board-3d.png)
 
 ![PCB layout](docs/pcb-layout.png)
 
@@ -14,9 +16,10 @@ Designed in KiCad 9, meant to be assembled by JLCPCB.
 - 3.3 V buck regulator that runs from either the motor supply or USB
 - CAN transceiver with two JST-GH connectors, so several boards can be daisy-chained
 - USB-C for flashing and serial, plus an SWD header
+- 2×5 expansion header with SPI2, a spare chip select and four ADC/DAC/GPIO pins
 - Bus voltage and temperature sensing, fault and status LEDs, GND/3V3 test points
 
-The board is 56 × 56 mm, two layers, with all parts on the top. It takes a 4.5–28 V motor supply.
+The board is 56 × 56 mm plus a small tab for the expansion header, two layers, with all parts on the top. It takes a 4.5–28 V motor supply.
 
 ## Some design choices
 
@@ -39,14 +42,16 @@ One quirk: the STM32's BOOT0 pin is shared with CAN RX, which idles high. That m
 | USB | PA11, PA12 |
 | SWD | PA13, PA14 |
 | Status LED | PB6 |
+| Expansion SPI2 | SCK PB13, MISO PB14, MOSI PB15, CS PB11 |
+| Expansion ADC/DAC/GPIO | PA4, PA5, PA6, PA7 |
 
 ## Files
 
-Open `CustomFOCBoard.kicad_pro` in KiCad 9. The custom symbol and footprint for the DRV8316 live in the project folder, so nothing extra needs to be installed. The JLCPCB BOM is in `CustomFOCBoard_BOM_JLCPCB.csv`. I generate gerbers with the [Fabrication Toolkit](https://github.com/bennymeg/Fabrication-Toolkit) plugin, so they aren't committed here.
+Open `CustomFOCBoard.kicad_pro` in KiCad 10. The custom symbol and footprint for the DRV8316 live in the project folder, so nothing extra needs to be installed. The JLCPCB BOM is in `CustomFOCBoard_BOM_JLCPCB.csv`. I generate gerbers with the [Fabrication Toolkit](https://github.com/bennymeg/Fabrication-Toolkit) plugin, so they aren't committed here.
 
 ## Status
 
-The design is done, but not yet ordered. Next up is a 3D-printed fit check against the motor, then ordering boards and writing firmware with SimpleFOC.
+Version 1 was ordered from JLCPCB in December 2026: five boards, two of them assembled. Next up is bring-up and writing firmware with SimpleFOC.
 
 You can also browse the design on [BoardRepo](https://boardrepo.com/kasperls004/customfocboard).
 
